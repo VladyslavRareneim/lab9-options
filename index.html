@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №9</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .console-output {
+            background: #272822;
+            color: #a6e22e;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 20px;
+        }
+        /* Стилі для кнопок управління блоком */
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        /* Плавна анімація для нашого блоку */
+        #box1 {
+            transition: all 0.4s ease;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Лабораторна робота №9</h1>
+
+        <!-- ЗАВДАННЯ 1 -->
+        <h2>Завдання І: Створення класу об'єктів</h2>
+        <p>Вивід інформації про студентів (також дублюється у консоль браузера F12):</p>
+        <div id="student-output" class="console-output"></div>
+
+        <!-- ЗАВДАННЯ 2 -->
+        <h2>Завдання ІІ: Наслідування класів (DOM)</h2>
+        <div class="controls">
+            <button id="btnHide">1. Сховати блок (blockHide)</button>
+            <button id="btnColor">2. Змінити колір (editColor)</button>
+            <button id="btnText">3. Додати текст (setText)</button>
+            <button id="btnReset" style="background-color: #e74c3c;">Скинути блок</button>
+        </div>
+        
+        <!-- Елемент, яким ми будемо керувати через класи -->
+        <div id="box1"></div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ЗАВДАННЯ І: Клас Students
+        // ==========================================
+
+        // 1. Створення класу Students (2-й спосіб: передача об'єкта параметрів)
+        class Students {
+            constructor(parametr) {
+                this.name = parametr.name;
+                this.surname = parametr.surname;
+                this.group = parametr.group;
+            }
+
+            // 3. Спільний для всіх об'єктів метод
+            information() {
+                const infoText = `Студент: ${this.name} ${this.surname}, Група: ${this.group}`;
+                
+                // Виводимо в консоль
+                console.log(infoText);
+                
+                // Також виводимо на екран для наочності
+                const outputDiv = document.getElementById('student-output');
+                outputDiv.innerHTML += `> ${infoText} <br>`;
+            }
+        }
+
+        // 2. Створення 2-х об'єктів класу з 3-ма параметрами
+        let student1 = new Students({
+            name: 'Андрій',
+            surname: 'Петров',
+            group: '317-ІС'
+        });
+
+        let student2 = new Students({
+            name: 'Марія',
+            surname: 'Коваленко',
+            group: '317-ІС'
+        });
+
+        // 4. Застосування методу для всіх об'єктів
+        student1.information();
+        student2.information();
+
+
+
+        // ==========================================
+        // ЗАВДАННЯ ІІ: Наслідування класів DOM
+        // ==========================================
+
+        // 1. Базовий клас Component
+        class Component {
+            constructor(selector) {
+                this.$el = document.querySelector(selector);
+            }
+
+            // 4. Метод ховання блоку
+            blockHide() {
+                this.$el.style.display = 'none';
+                console.log('Метод blockHide() відпрацював');
+            }
+
+            // 4. Метод зміни кольору
+            editColor(color) {
+                this.$el.style.background = color;
+                console.log(`Метод editColor('${color}') відпрацював`);
+            }
+
+            // 6. Створення ще одного власного методу
+            setText(text) {
+                this.$el.innerText = text;
+                this.$el.style.color = '#ffffff';
+                this.$el.style.fontSize = '20px';
+                this.$el.style.display = 'flex';
+                this.$el.style.justifyContent = 'center';
+                this.$el.style.alignItems = 'center';
+                console.log(`Метод setText('${text}') відпрацював`);
+            }
+        }
+
+        // 2. Клас Box, який наслідує Component
+        class Box extends Component {
+            constructor(options) {
+                super(options.selector); // Виклик конструктора батька
+                
+                // Встановлюємо параметри
+                this.$el.style.width = options.width + 'px';
+                this.$el.style.height = options.height + 'px';
+                this.$el.style.background = options.color;
+            }
+        }
+
+        // 3. Створення об'єкта класу Box
+        const box1 = new Box({
+            selector: '#box1',
+            width: 300,
+            height: 150,
+            color: 'blue'
+        });
+
+
+        // ==========================================
+        // ПРИВ'ЯЗКА КНОПОК ДЛЯ НАОЧНОЇ ДЕМОНСТРАЦІЇ
+        // ==========================================
+        
+        // Перевіряємо, чи наслідує box1 методи базового класу
+        document.getElementById('btnHide').addEventListener('click', () => {
+            box1.blockHide(); 
+        });
+
+        document.getElementById('btnColor').addEventListener('click', () => {
+            // Генеруємо випадковий колір для різноманітності
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            box1.editColor(randomColor); 
+        });
+
+        document.getElementById('btnText').addEventListener('click', () => {
+            // Застосовуємо новий (6) метод
+            box1.setText('Об\'єктно-орієнтований JS!'); 
+        });
+
+        // Додаткова кнопка для скидання стилів, щоб було зручно тестувати
+        document.getElementById('btnReset').addEventListener('click', () => {
+            box1.$el.style.display = 'block';
+            box1.$el.style.background = 'blue';
+            box1.$el.innerText = '';
+        });
+
+    </script>
+</body>
+</html>
